@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog — NexaTech</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #ff3cac;
+        --secondary: #784ba0;
+        --accent: #2b86c5;
+        --yellow: #ffd93d;
+        --cyan: #00f5ff;
+        --dark: #0d0d1a;
+        --card-bg: #13132a;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--dark);
+        color: #fff;
+        font-family: "DM Sans", sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: "Syne", sans-serif;
+      }
+      .navbar {
+        background: rgba(13, 13, 26, 0.85) !important;
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 60, 172, 0.15);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 999;
+      }
+      .navbar-brand {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.6rem;
+        background: linear-gradient(135deg, var(--primary), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .nav-link {
+        color: rgba(255, 255, 255, 0.75) !important;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+      .nav-link:hover {
+        color: #fff !important;
+      }
+      .btn-nav {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border: none;
+        border-radius: 50px;
+        padding: 0.5rem 1.5rem;
+        font-weight: 600;
+        color: #fff !important;
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, var(--primary), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .section-tag {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--primary);
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+
+      .page-hero {
+        padding: 7rem 0 4rem;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+      }
+      .hero-tag {
+        display: inline-block;
+        background: rgba(255, 60, 172, 0.12);
+        border: 1px solid rgba(255, 60, 172, 0.3);
+        border-radius: 50px;
+        padding: 0.4rem 1.2rem;
+        font-size: 0.8rem;
+        color: var(--primary);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+      }
+
+      /* SEARCH */
+      .blog-search {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50px;
+        padding: 0.75rem 1.5rem;
+        color: #fff;
+        width: 100%;
+        max-width: 500px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.95rem;
+      }
+      .blog-search::placeholder {
+        color: rgba(255, 255, 255, 0.3);
+      }
+      .blog-search:focus {
+        outline: none;
+        border-color: rgba(255, 60, 172, 0.4);
+        background: rgba(255, 60, 172, 0.05);
+      }
+
+      /* FEATURED POST */
+      .featured-post {
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 60, 172, 0.2);
+        border-radius: 28px;
+        overflow: hidden;
+        margin-bottom: 2rem;
+        transition: transform 0.3s;
+      }
+      .featured-post:hover {
+        transform: translateY(-4px);
+      }
+      .feat-thumb {
+        height: 280px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+        position: relative;
+      }
+      .feat-badge {
+        position: absolute;
+        top: 1.5rem;
+        left: 1.5rem;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.4rem 1rem;
+        border-radius: 50px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .feat-content {
+        padding: 2.5rem;
+      }
+      .feat-meta {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .feat-title {
+        font-family: "Syne", sans-serif;
+        font-size: 1.6rem;
+        font-weight: 800;
+        margin-bottom: 0.75rem;
+        line-height: 1.3;
+      }
+      .feat-excerpt {
+        color: rgba(255, 255, 255, 0.55);
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+      }
+
+      /* BLOG CARDS */
+      .blog-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 20px;
+        overflow: hidden;
+        transition:
+          transform 0.3s,
+          border-color 0.3s;
+        height: 100%;
+      }
+      .blog-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(255, 60, 172, 0.2);
+      }
+      .blog-thumb {
+        height: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.8rem;
+      }
+      .blog-body {
+        padding: 1.5rem;
+      }
+      .blog-meta {
+        display: flex;
+        gap: 0.75rem;
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.35);
+        margin-bottom: 0.75rem;
+        flex-wrap: wrap;
+      }
+      .blog-cat {
+        font-size: 0.72rem;
+        padding: 0.25rem 0.7rem;
+        border-radius: 50px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .blog-title {
+        font-family: "Syne", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 0.6rem;
+        line-height: 1.4;
+      }
+      .blog-excerpt {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.87rem;
+        line-height: 1.65;
+        margin-bottom: 1rem;
+      }
+      .blog-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .author-mini {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .author-av {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
+      .author-nm {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .read-time {
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.3);
+      }
+      .read-more {
+        font-size: 0.85rem;
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+        transition: opacity 0.3s;
+      }
+      .read-more:hover {
+        opacity: 0.8;
+        color: var(--primary);
+      }
+
+      /* SIDEBAR */
+      .sidebar-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .sidebar-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-bottom: 1.25rem;
+      }
+      .tag-cloud a {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 50px;
+        padding: 0.3rem 0.9rem;
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.55);
+        text-decoration: none;
+        margin: 0.2rem;
+        transition: all 0.3s;
+      }
+      .tag-cloud a:hover {
+        background: rgba(255, 60, 172, 0.1);
+        border-color: rgba(255, 60, 172, 0.3);
+        color: var(--primary);
+      }
+      .popular-post {
+        display: flex;
+        gap: 0.75rem;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .popular-post:last-child {
+        border-bottom: none;
+      }
+      .pop-num {
+        font-family: "Syne", sans-serif;
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: rgba(255, 255, 255, 0.08);
+        min-width: 28px;
+      }
+      .pop-title {
+        font-size: 0.88rem;
+        font-weight: 500;
+        line-height: 1.4;
+        margin-bottom: 0.2rem;
+      }
+      .pop-meta {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.35);
+      }
+
+      .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .animate-on-scroll.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      footer {
+        background: #080812;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 3rem 0 1.5rem;
+      }
+      .footer-logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.5rem;
+        background: linear-gradient(135deg, var(--primary), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .footer-links a:hover {
+        color: var(--primary);
+      }
+      .footer-links li {
+        margin-bottom: 0.5rem;
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding-top: 1.5rem;
+        margin-top: 2rem;
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">NexaTech</a>
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMenu"
+          style="color: #fff"
+        >
+          <span style="font-size: 1.5rem">☰</span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto gap-2 align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="services.html">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="portfolio.html">Portfolio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="blog.html">Blog</a>
+            </li>
+            <li class="nav-item ms-2">
+              <a class="nav-link btn-nav px-4" href="contact.html"
+                >Let's Talk</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="page-hero">
+      <div class="container">
+        <div class="hero-tag">✦ Insights & Ideas</div>
+        <h1
+          style="
+            font-family: &quot;Syne&quot;, sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.15;
+          "
+        >
+          Tech <span class="gradient-text">Insights</span> from the Trenches
+        </h1>
+        <p
+          style="
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 1.05rem;
+            max-width: 480px;
+            margin: 1.5rem auto 2rem;
+            line-height: 1.8;
+          "
+        >
+          Real-world lessons on building products, scaling teams, and shipping
+          fast.
+        </p>
+        <input
+          type="text"
+          class="blog-search"
+          placeholder="🔍  Search articles, topics, tools..."
+          oninput="searchPosts(this.value)"
+        />
+      </div>
+    </section>
+
+    <section class="pb-5">
+      <div class="container">
+        <div class="row gy-5">
+          <!-- MAIN CONTENT -->
+          <div class="col-lg-8">
+            <!-- FEATURED -->
+            <div class="featured-post animate-on-scroll">
+              <div
+                class="feat-thumb"
+                style="
+                  background: linear-gradient(
+                    135deg,
+                    rgba(255, 60, 172, 0.12),
+                    rgba(120, 75, 160, 0.12)
+                  );
+                "
+              >
+                <div class="feat-badge">⭐ Featured</div>
+                🧠
+              </div>
+              <div class="feat-content">
+                <div class="feat-meta">
+                  <span
+                    style="
+                      background: rgba(255, 60, 172, 0.15);
+                      color: var(--primary);
+                      padding: 0.2rem 0.7rem;
+                      border-radius: 20px;
+                      font-weight: 600;
+                    "
+                    >AI / ML</span
+                  >
+                  <span>June 1, 2025</span>
+                  <span>8 min read</span>
+                </div>
+                <h2 class="feat-title">
+                  The AI Stack That Powers Our Production Apps in 2025
+                </h2>
+                <p class="feat-excerpt">
+                  After building AI features into 40+ products this year, we've
+                  landed on a stack that's reliable, scalable, and won't
+                  bankrupt your startup. Here's everything we learned.
+                </p>
+                <a
+                  href="#"
+                  class="btn"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      var(--primary),
+                      var(--secondary)
+                    );
+                    border: none;
+                    border-radius: 50px;
+                    padding: 0.7rem 1.8rem;
+                    font-weight: 700;
+                    color: #fff;
+                    font-size: 0.9rem;
+                  "
+                  >Read Full Article →</a
+                >
+              </div>
+            </div>
+
+            <!-- BLOG GRID -->
+            <div class="row g-4" id="blog-grid">
+              <div
+                class="col-md-6 blog-post animate-on-scroll"
+                data-title="react performance tips 2025"
+              >
+                <div class="blog-card">
+                  <div
+                    class="blog-thumb"
+                    style="
+                      background: linear-gradient(
+                        135deg,
+                        rgba(0, 245, 255, 0.1),
+                        rgba(43, 134, 197, 0.1)
+                      );
+                    "
+                  >
+                    ⚛️
+                  </div>
+                  <div class="blog-body">
+                    <div class="blog-meta">
+                      <span
+                        class="blog-cat"
+                        style="
+                          background: rgba(0, 245, 255, 0.1);
+                          color: var(--cyan);
+                        "
+                        >React</span
+                      >
+                      <span>May 28, 2025</span>
+                    </div>
+                    <div class="blog-title">
+                      10 React Performance Tips That Actually Matter in 2025
+                    </div>
+                    <p class="blog-excerpt">
+                      Most "optimization" articles cover the basics. We go
+                      deeper — real bottlenecks we hit in production at scale.
+                    </p>
+                    <div class="blog-footer">
+                      <a href="#" class="read-more">Read more →</a>
+                      <span class="read-time">6 min</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="col-md-6 blog-post animate-on-scroll"
+                style="transition-delay: 0.1s"
+                data-title="flutter vs react native 2025"
+              >
+                <div class="blog-card">
+                  <div
+                    class="blog-thumb"
+                    style="
+                      background: linear-gradient(
+                        135deg,
+                        rgba(255, 217, 61, 0.1),
+                        rgba(255, 154, 0, 0.08)
+                      );
+                    "
+                  >
+                    📱
+                  </div>
+                  <div class="blog-body">
+                    <div class="blog-meta">
+                      <span
+                        class="blog-cat"
+                        style="
+                          background: rgba(255, 217, 61, 0.1);
+                          color: var(--yellow);
+                        "
+                        >Mobile</span
+                      >
+                      <span>May 22, 2025</span>
+                    </div>
+                    <div class="blog-title">
+                      Flutter vs React Native in 2025: We've Built Both. Here's
+                      the Truth.
+                    </div>
+                    <p class="blog-excerpt">
+                      After 30+ mobile projects, we have strong opinions.
+                      Performance benchmarks, DX, and ecosystem compared
+                      honestly.
+                    </p>
+                    <div class="blog-footer">
+                      <a href="#" class="read-more">Read more →</a>
+                      <span class="read-time">9 min</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="col-md-6 blog-post animate-on-scroll"
+                data-title="scaling startup engineering team"
+              >
+                <div class="blog-card">
+                  <div
+                    class="blog-thumb"
+                    style="
+                      background: linear-gradient(
+                        135deg,
+                        rgba(120, 75, 160, 0.12),
+                        rgba(255, 60, 172, 0.08)
+                      );
+                    "
+                  >
+                    👥
+                  </div>
+                  <div class="blog-body">
+                    <div class="blog-meta">
+                      <span
+                        class="blog-cat"
+                        style="
+                          background: rgba(120, 75, 160, 0.15);
+                          color: #a78bfa;
+                        "
+                        >Leadership</span
+                      >
+                      <span>May 15, 2025</span>
+                    </div>
+                    <div class="blog-title">
+                      How We Scaled Our Engineering Team from 3 to 30 Without
+                      Losing Culture
+                    </div>
+                    <p class="blog-excerpt">
+                      Hiring, onboarding, processes, and the mistakes that
+                      almost broke us. The honest version of a growth story.
+                    </p>
+                    <div class="blog-footer">
+                      <a href="#" class="read-more">Read more →</a>
+                      <span class="read-time">12 min</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="col-md-6 blog-post animate-on-scroll"
+                style="transition-delay: 0.1s"
+                data-title="microservices mistakes backend"
+              >
+                <div class="blog-card">
+                  <div
+                    class="blog-thumb"
+                    style="
+                      background: linear-gradient(
+                        135deg,
+                        rgba(43, 134, 197, 0.12),
+                        rgba(0, 200, 100, 0.08)
+                      );
+                    "
+                  >
+                    🏗️
+                  </div>
+                  <div class="blog-body">
+                    <div class="blog-meta">
+                      <span
+                        class="blog-cat"
+                        style="
+                          background: rgba(43, 134, 197, 0.15);
+                          color: var(--accent);
+                        "
+                        >Backend</span
+                      >
+                      <span>May 8, 2025</span>
+                    </div>
+                    <div class="blog-title">
+                      5 Microservices Mistakes That Cost Us 3 Weeks of
+                      Engineering Time
+                    </div>
+                    <p class="blog-excerpt">
+                      We've made every microservices mistake in the book so you
+                      don't have to. A brutally honest post-mortem.
+                    </p>
+                    <div class="blog-footer">
+                      <a href="#" class="read-more">Read more →</a>
+                      <span class="read-time">7 min</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="col-md-6 blog-post animate-on-scroll"
+                data-title="design system tokens figma"
+              >
+                <div class="blog-card">
+                  <div
+                    class="blog-thumb"
+                    style="
+                      background: linear-gradient(
+                        135deg,
+                        rgba(255, 60, 172, 0.1),
+                        rgba(255, 217, 61, 0.08)
+                      );
+                    "
+                  >
+                    🎨
+                  </div>
+                  <div class="blog-body">
+                    <div class="blog-meta">
+                      <span
+                        class="blog-cat"
+                        style="
+                          background: rgba(255, 60, 172, 0.1);
+                          color: var(--primary);
+                        "
+                        >Design</span
+                      >
+                      <span>Apr 29, 2025</span>
+                    </div>
+                    <div class="blog-title">
+                      Design Tokens: The Missing Link Between Your Figma and
+                      Codebase
+                    </div>
+                    <p class="blog-excerpt">
+                      Design systems fail when design and code drift apart.
+                      Tokens fix this — here's our exact workflow.
+                    </p>
+                    <div class="blog-footer">
+                      <a href="#" class="read-more">Read more →</a>
+                      <span class="read-time">5 min</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="col-md-6 blog-post animate-on-scroll"
+                style="transition-delay: 0.1s"
+                data-title="startup mvp launch fast"
+              >
+                <div class="blog-card">
+                  <div
+                    class="blog-thumb"
+                    style="
+                      background: linear-gradient(
+                        135deg,
+                        rgba(0, 245, 160, 0.08),
+                        rgba(43, 134, 197, 0.1)
+                      );
+                    "
+                  >
+                    🚀
+                  </div>
+                  <div class="blog-body">
+                    <div class="blog-meta">
+                      <span
+                        class="blog-cat"
+                        style="
+                          background: rgba(0, 200, 100, 0.1);
+                          color: #4ade80;
+                        "
+                        >Startup</span
+                      >
+                      <span>Apr 20, 2025</span>
+                    </div>
+                    <div class="blog-title">
+                      Launch Your MVP in 8 Weeks: The NexaTech Playbook
+                    </div>
+                    <p class="blog-excerpt">
+                      The exact sprint structure, tech choices, and tradeoffs we
+                      make to go from idea to launch in 8 weeks flat.
+                    </p>
+                    <div class="blog-footer">
+                      <a href="#" class="read-more">Read more →</a>
+                      <span class="read-time">10 min</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="d-flex justify-content-center gap-2 mt-5">
+              <button
+                class="btn"
+                style="
+                  background: rgba(255, 60, 172, 0.15);
+                  border: 1px solid rgba(255, 60, 172, 0.3);
+                  color: var(--primary);
+                  border-radius: 50px;
+                  padding: 0.5rem 1.25rem;
+                  font-weight: 600;
+                "
+              >
+                1
+              </button>
+              <button
+                class="btn"
+                style="
+                  background: rgba(255, 255, 255, 0.05);
+                  border: 1px solid rgba(255, 255, 255, 0.1);
+                  color: rgba(255, 255, 255, 0.6);
+                  border-radius: 50px;
+                  padding: 0.5rem 1.25rem;
+                "
+              >
+                2
+              </button>
+              <button
+                class="btn"
+                style="
+                  background: rgba(255, 255, 255, 0.05);
+                  border: 1px solid rgba(255, 255, 255, 0.1);
+                  color: rgba(255, 255, 255, 0.6);
+                  border-radius: 50px;
+                  padding: 0.5rem 1.25rem;
+                "
+              >
+                3
+              </button>
+              <button
+                class="btn"
+                style="
+                  background: rgba(255, 255, 255, 0.05);
+                  border: 1px solid rgba(255, 255, 255, 0.1);
+                  color: rgba(255, 255, 255, 0.6);
+                  border-radius: 50px;
+                  padding: 0.5rem 1.25rem;
+                "
+              >
+                →
+              </button>
+            </div>
+          </div>
+
+          <!-- SIDEBAR -->
+          <div class="col-lg-4">
+            <div class="sidebar-card animate-on-scroll">
+              <div class="sidebar-title">📌 Popular Posts</div>
+              <div class="popular-post">
+                <div class="pop-num">01</div>
+                <div>
+                  <div class="pop-title">
+                    The AI Stack That Powers Our Production Apps
+                  </div>
+                  <div class="pop-meta">8 min · 12.4K views</div>
+                </div>
+              </div>
+              <div class="popular-post">
+                <div class="pop-num">02</div>
+                <div>
+                  <div class="pop-title">
+                    Flutter vs React Native: We've Built Both
+                  </div>
+                  <div class="pop-meta">9 min · 9.8K views</div>
+                </div>
+              </div>
+              <div class="popular-post">
+                <div class="pop-num">03</div>
+                <div>
+                  <div class="pop-title">
+                    Launch Your MVP in 8 Weeks: The Playbook
+                  </div>
+                  <div class="pop-meta">10 min · 8.1K views</div>
+                </div>
+              </div>
+              <div class="popular-post">
+                <div class="pop-num">04</div>
+                <div>
+                  <div class="pop-title">
+                    Microservices Mistakes That Cost Us 3 Weeks
+                  </div>
+                  <div class="pop-meta">7 min · 6.5K views</div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="sidebar-card animate-on-scroll"
+              style="transition-delay: 0.1s"
+            >
+              <div class="sidebar-title">🏷️ Topics</div>
+              <div class="tag-cloud">
+                <a href="#">React</a><a href="#">Next.js</a
+                ><a href="#">Flutter</a><a href="#">AI/ML</a>
+                <a href="#">Design Systems</a><a href="#">Startup</a
+                ><a href="#">Backend</a><a href="#">DevOps</a>
+                <a href="#">Figma</a><a href="#">TypeScript</a
+                ><a href="#">Python</a><a href="#">AWS</a>
+              </div>
+            </div>
+
+            <div
+              class="sidebar-card animate-on-scroll"
+              style="transition-delay: 0.2s"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(255, 60, 172, 0.08),
+                  rgba(120, 75, 160, 0.08)
+                );
+              "
+            >
+              <div class="sidebar-title">📬 Weekly Newsletter</div>
+              <p
+                style="
+                  color: rgba(255, 255, 255, 0.5);
+                  font-size: 0.88rem;
+                  line-height: 1.7;
+                  margin-bottom: 1.25rem;
+                "
+              >
+                Get the best tech insights delivered every Tuesday. 5,000+
+                engineers already subscribe.
+              </p>
+              <input
+                type="email"
+                class="blog-search"
+                placeholder="your@email.com"
+                style="margin-bottom: 0.75rem; border-radius: 12px"
+              />
+              <button
+                class="btn w-100"
+                style="
+                  background: linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--secondary)
+                  );
+                  border: none;
+                  border-radius: 12px;
+                  padding: 0.7rem;
+                  font-weight: 700;
+                  color: #fff;
+                "
+              >
+                Subscribe Free →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+     <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <div class="footer-logo">NexaTech</div>
+                    <p class="footer-desc">Building next-generation digital products for startups and enterprises
+                        worldwide.</p>
+                    <div class="mt-3">
+                        <a href="#" class="social-btn">𝕏</a>
+                        <a href="#" class="social-btn">in</a>
+                        <a href="#" class="social-btn">gh</a>
+                        <a href="#" class="social-btn">dr</a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-title">Company</div>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-title">Services</div>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Web Dev</a></li>
+                        <li><a href="services.html">Mobile Apps</a></li>
+                        <li><a href="services.html">AI Solutions</a></li>
+                        <li><a href="services.html">UI/UX Design</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <div class="footer-title">Stay Updated</div>
+                    <p style="color:rgba(255,255,255,0.4);font-size:0.9rem;margin-bottom:1rem;">Get the latest tech
+                        insights in your inbox.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="your@email.com"
+                            style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#fff;border-radius:50px 0 0 50px;padding:0.75rem 1.25rem;">
+                        <button class="btn"
+                            style="background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border-radius:0 50px 50px 0;padding:0 1.5rem;">→</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2">
+                <span>© 2025 NexaTech. All rights reserved.</span>
+                <span>Made with ❤️ for the digital age</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function searchPosts(val) {
+        const q = val.toLowerCase();
+        document.querySelectorAll(".blog-post").forEach((p) => {
+          p.style.display = !q || p.dataset.title.includes(q) ? "" : "none";
+        });
+      }
+      const obs = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              obs.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.1 },
+      );
+      document
+        .querySelectorAll(".animate-on-scroll")
+        .forEach((el) => obs.observe(el));
+    </script>
+  </body>
+</html>

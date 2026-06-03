@@ -1,0 +1,848 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — NexaTech</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #ff3cac;
+        --secondary: #784ba0;
+        --accent: #2b86c5;
+        --yellow: #ffd93d;
+        --cyan: #00f5ff;
+        --dark: #0d0d1a;
+        --card-bg: #13132a;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--dark);
+        color: #fff;
+        font-family: "DM Sans", sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: "Syne", sans-serif;
+      }
+      .navbar {
+        background: rgba(13, 13, 26, 0.85) !important;
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 60, 172, 0.15);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 999;
+      }
+      .navbar-brand {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.6rem;
+        background: linear-gradient(135deg, var(--primary), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .nav-link {
+        color: rgba(255, 255, 255, 0.75) !important;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+      .nav-link:hover {
+        color: #fff !important;
+      }
+      .btn-nav {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border: none;
+        border-radius: 50px;
+        padding: 0.5rem 1.5rem;
+        font-weight: 600;
+        color: #fff !important;
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, var(--primary), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .section-tag {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--primary);
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+
+      .page-hero {
+        padding: 7rem 0 3rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .page-hero::before {
+        content: "";
+        position: absolute;
+        top: -200px;
+        right: -100px;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: var(--secondary);
+        filter: blur(130px);
+        opacity: 0.1;
+      }
+      .hero-tag {
+        display: inline-block;
+        background: rgba(255, 60, 172, 0.12);
+        border: 1px solid rgba(255, 60, 172, 0.3);
+        border-radius: 50px;
+        padding: 0.4rem 1.2rem;
+        font-size: 0.8rem;
+        color: var(--primary);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+      }
+
+      /* FORM */
+      .contact-form {
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 28px;
+        padding: 3rem;
+      }
+      .form-label {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 500;
+        margin-bottom: 0.4rem;
+      }
+      .form-control,
+      .form-select {
+        background: rgba(255, 255, 255, 0.05) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 12px !important;
+        color: #fff !important;
+        padding: 0.85rem 1.1rem;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.95rem;
+        transition:
+          border-color 0.3s,
+          box-shadow 0.3s;
+      }
+      .form-control:focus,
+      .form-select:focus {
+        border-color: rgba(255, 60, 172, 0.5) !important;
+        box-shadow: 0 0 0 3px rgba(255, 60, 172, 0.1) !important;
+        background: rgba(255, 60, 172, 0.04) !important;
+      }
+      .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.25);
+      }
+      .form-select option {
+        background: var(--dark);
+        color: #fff;
+      }
+      textarea.form-control {
+        resize: none;
+      }
+      .btn-submit {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border: none;
+        border-radius: 50px;
+        padding: 1rem 2.5rem;
+        font-weight: 700;
+        font-size: 1rem;
+        color: #fff;
+        width: 100%;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        box-shadow: 0 4px 30px rgba(255, 60, 172, 0.35);
+      }
+      .btn-submit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 40px rgba(255, 60, 172, 0.5);
+      }
+      .budget-btn {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50px;
+        padding: 0.5rem 1.2rem;
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .budget-btn:hover,
+      .budget-btn.selected {
+        background: rgba(255, 60, 172, 0.12);
+        border-color: rgba(255, 60, 172, 0.4);
+        color: var(--primary);
+      }
+
+      /* INFO CARDS */
+      .info-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 20px;
+        padding: 1.5rem;
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        transition:
+          transform 0.3s,
+          border-color 0.3s;
+      }
+      .info-card:hover {
+        transform: translateX(6px);
+        border-color: rgba(255, 60, 172, 0.2);
+      }
+      .info-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        flex-shrink: 0;
+      }
+      .info-label {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.4);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 0.25rem;
+      }
+      .info-val {
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      /* FAQ */
+      .faq-item {
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 16px;
+        margin-bottom: 0.75rem;
+        overflow: hidden;
+      }
+      .faq-q {
+        padding: 1.25rem 1.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.95rem;
+      }
+      .faq-q:hover {
+        color: var(--primary);
+      }
+      .faq-a {
+        padding: 0 1.5rem 1.25rem;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.9rem;
+        line-height: 1.7;
+        display: none;
+      }
+      .faq-a.open {
+        display: block;
+      }
+      .faq-arrow {
+        transition: transform 0.3s;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 1.1rem;
+      }
+      .faq-arrow.open {
+        transform: rotate(45deg);
+        color: var(--primary);
+      }
+
+      /* SUCCESS MESSAGE */
+      .success-msg {
+        display: none;
+        text-align: center;
+        padding: 2rem;
+      }
+      .success-msg.show {
+        display: block;
+      }
+      .success-icon {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .animate-on-scroll.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      footer {
+        background: #080812;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 3rem 0 1.5rem;
+      }
+      .footer-logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.5rem;
+        background: linear-gradient(135deg, var(--primary), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .footer-links a:hover {
+        color: var(--primary);
+      }
+      .footer-links li {
+        margin-bottom: 0.5rem;
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding-top: 1.5rem;
+        margin-top: 2rem;
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">NexaTech</a>
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMenu"
+          style="color: #fff"
+        >
+          <span style="font-size: 1.5rem">☰</span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto gap-2 align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="services.html">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="portfolio.html">Portfolio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="blog.html">Blog</a>
+            </li>
+            <li class="nav-item ms-2">
+              <a class="nav-link btn-nav px-4 active" href="contact.html"
+                >Let's Talk</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="page-hero">
+      <div class="container">
+        <div class="row gy-5 align-items-start">
+          <div class="col-lg-5">
+            <div class="hero-tag">✦ Get In Touch</div>
+            <h1
+              style="
+                font-family: &quot;Syne&quot;, sans-serif;
+                font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+                font-weight: 800;
+                line-height: 1.15;
+                margin-bottom: 1.25rem;
+              "
+            >
+              Let's Build Something
+              <span class="gradient-text">Amazing Together</span>
+            </h1>
+            <p
+              style="
+                color: rgba(255, 255, 255, 0.55);
+                line-height: 1.8;
+                margin-bottom: 2.5rem;
+              "
+            >
+              Have a project in mind? We'd love to hear about it. Tell us what
+              you need and we'll get back to you within 24 hours.
+            </p>
+
+            <div class="info-card">
+              <div
+                class="info-icon"
+                style="background: rgba(255, 60, 172, 0.12)"
+              >
+                📧
+              </div>
+              <div>
+                <div class="info-label">Email Us</div>
+                <div class="info-val">hello@nexatech.io</div>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon" style="background: rgba(0, 245, 255, 0.1)">
+                📞
+              </div>
+              <div>
+                <div class="info-label">Call Us</div>
+                <div class="info-val">+91 98765 43210</div>
+              </div>
+            </div>
+            <div class="info-card">
+              <div
+                class="info-icon"
+                style="background: rgba(255, 217, 61, 0.1)"
+              >
+                📍
+              </div>
+              <div>
+                <div class="info-label">Office</div>
+                <div class="info-val">Bandra Kurla Complex, Mumbai</div>
+              </div>
+            </div>
+            <div class="info-card">
+              <div
+                class="info-icon"
+                style="background: rgba(120, 75, 160, 0.15)"
+              >
+                🕐
+              </div>
+              <div>
+                <div class="info-label">Response Time</div>
+                <div class="info-val">Within 24 hours, always</div>
+              </div>
+            </div>
+
+            <div
+              class="mt-4"
+              style="
+                padding: 1.5rem;
+                background: rgba(0, 245, 255, 0.06);
+                border: 1px solid rgba(0, 245, 255, 0.15);
+                border-radius: 16px;
+              "
+            >
+              <div
+                style="
+                  font-size: 0.8rem;
+                  color: var(--cyan);
+                  text-transform: uppercase;
+                  letter-spacing: 0.08em;
+                  font-weight: 600;
+                  margin-bottom: 0.5rem;
+                "
+              >
+                ⚡ Currently accepting
+              </div>
+              <div style="font-weight: 600; font-size: 0.95rem">
+                2 new projects for Q3 2025
+              </div>
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: rgba(255, 255, 255, 0.4);
+                  margin-top: 0.2rem;
+                "
+              >
+                Spots filling fast — book your call now
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 offset-lg-1">
+            <div class="contact-form animate-on-scroll">
+              <div id="form-content">
+                <h3
+                  style="
+                    font-family: &quot;Syne&quot;, sans-serif;
+                    font-size: 1.4rem;
+                    font-weight: 800;
+                    margin-bottom: 0.5rem;
+                  "
+                >
+                  Tell Us About Your Project
+                </h3>
+                <p
+                  style="
+                    color: rgba(255, 255, 255, 0.4);
+                    font-size: 0.88rem;
+                    margin-bottom: 2rem;
+                  "
+                >
+                  Fill in the details below and we'll craft a custom proposal
+                  for you.
+                </p>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">First Name *</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Aryan"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Last Name *</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Mehta"
+                    />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Email Address *</label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      placeholder="aryan@company.com"
+                    />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Company / Startup</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="e.g. TechCorp India"
+                    />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Service Needed *</label>
+                    <select class="form-select">
+                      <option value="" selected disabled>
+                        Select a service...
+                      </option>
+                      <option>Web Development</option>
+                      <option>Mobile App</option>
+                      <option>AI / ML Solution</option>
+                      <option>UI/UX Design</option>
+                      <option>Cloud / DevOps</option>
+                      <option>Full Package</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Project Budget</label>
+                    <div class="d-flex flex-wrap gap-2 mt-1">
+                      <button
+                        type="button"
+                        class="budget-btn"
+                        onclick="selectBudget(this)"
+                      >
+                        Under ₹1L
+                      </button>
+                      <button
+                        type="button"
+                        class="budget-btn"
+                        onclick="selectBudget(this)"
+                      >
+                        ₹1L – 3L
+                      </button>
+                      <button
+                        type="button"
+                        class="budget-btn"
+                        onclick="selectBudget(this)"
+                      >
+                        ₹3L – 10L
+                      </button>
+                      <button
+                        type="button"
+                        class="budget-btn"
+                        onclick="selectBudget(this)"
+                      >
+                        ₹10L+
+                      </button>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Project Description *</label>
+                    <textarea
+                      class="form-control"
+                      rows="4"
+                      placeholder="Tell us about your project, goals, timeline, and any specific requirements..."
+                    ></textarea>
+                  </div>
+                  <div class="col-12">
+                    <button
+                      type="button"
+                      class="btn-submit"
+                      onclick="submitForm()"
+                    >
+                      Send Message & Get Quote 🚀
+                    </button>
+                  </div>
+                  <div class="col-12 text-center">
+                    <p
+                      style="
+                        color: rgba(255, 255, 255, 0.3);
+                        font-size: 0.78rem;
+                      "
+                    >
+                      🔒 Your information is 100% confidential. No spam, ever.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="success-msg" id="success-msg">
+                <div class="success-icon">🎉</div>
+                <h3
+                  style="
+                    font-family: &quot;Syne&quot;, sans-serif;
+                    font-size: 1.6rem;
+                    font-weight: 800;
+                    margin-bottom: 0.75rem;
+                  "
+                >
+                  Message Sent!
+                </h3>
+                <p style="color: rgba(255, 255, 255, 0.55); line-height: 1.8">
+                  Thanks for reaching out! Our team will review your project and
+                  get back to you within 24 hours with a custom proposal.
+                </p>
+                <div
+                  style="
+                    margin-top: 1.5rem;
+                    padding: 1rem;
+                    background: rgba(0, 245, 255, 0.08);
+                    border: 1px solid rgba(0, 245, 255, 0.15);
+                    border-radius: 12px;
+                  "
+                >
+                  <div
+                    style="
+                      color: var(--cyan);
+                      font-size: 0.85rem;
+                      font-weight: 600;
+                    "
+                  >
+                    What happens next?
+                  </div>
+                  <div
+                    style="
+                      color: rgba(255, 255, 255, 0.5);
+                      font-size: 0.82rem;
+                      margin-top: 0.4rem;
+                      line-height: 1.7;
+                    "
+                  >
+                    1. We'll review your project brief<br />2. Schedule a 30-min
+                    discovery call<br />3. Send a detailed proposal & timeline
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-5">
+      <div class="container py-3">
+        <div class="text-center mb-5 animate-on-scroll">
+          <div class="section-tag">FAQs</div>
+          <h2
+            style="
+              font-family: &quot;Syne&quot;, sans-serif;
+              font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+              font-weight: 800;
+            "
+          >
+            Common <span class="gradient-text">Questions</span>
+          </h2>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="faq-item animate-on-scroll">
+              <div class="faq-q" onclick="toggleFaq(this)">
+                How long does a typical project take?
+                <span class="faq-arrow">+</span>
+              </div>
+              <div class="faq-a">
+                Most projects range from 4–16 weeks depending on scope. An MVP
+                can be launched in 8 weeks. A full-scale SaaS product typically
+                takes 3–4 months. We'll give you a precise timeline after the
+                discovery call.
+              </div>
+            </div>
+            <div class="faq-item animate-on-scroll">
+              <div class="faq-q" onclick="toggleFaq(this)">
+                Do you work with early-stage startups?
+                <span class="faq-arrow">+</span>
+              </div>
+              <div class="faq-a">
+                Absolutely! Some of our best projects have been with early-stage
+                startups. We offer flexible engagement models — from a small
+                discovery sprint to full product development — designed to match
+                your stage and budget.
+              </div>
+            </div>
+            <div class="faq-item animate-on-scroll">
+              <div class="faq-q" onclick="toggleFaq(this)">
+                What's your development process like?
+                <span class="faq-arrow">+</span>
+              </div>
+              <div class="faq-a">
+                We work in agile 2-week sprints with weekly demos. You'll always
+                know what we're building and why. We use Notion for project
+                management, Figma for design, and GitHub for code — full
+                visibility at every step.
+              </div>
+            </div>
+            <div class="faq-item animate-on-scroll">
+              <div class="faq-q" onclick="toggleFaq(this)">
+                Do you provide post-launch support?
+                <span class="faq-arrow">+</span>
+              </div>
+              <div class="faq-a">
+                Yes! We offer a 3-month post-launch support period included in
+                all projects. After that, we have affordable monthly retainer
+                options for ongoing maintenance, feature development, and
+                scaling support.
+              </div>
+            </div>
+            <div class="faq-item animate-on-scroll">
+              <div class="faq-q" onclick="toggleFaq(this)">
+                What technologies do you specialize in?
+                <span class="faq-arrow">+</span>
+              </div>
+              <div class="faq-a">
+                Our core stack includes React/Next.js for web, Flutter for
+                mobile, Node.js/Python for backend, and AWS/GCP for cloud. We
+                also specialize in AI integrations using OpenAI, Anthropic, and
+                custom ML models. We pick the best tool for your specific needs.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <div class="footer-logo">NexaTech</div>
+                    <p class="footer-desc">Building next-generation digital products for startups and enterprises
+                        worldwide.</p>
+                    <div class="mt-3">
+                        <a href="#" class="social-btn">𝕏</a>
+                        <a href="#" class="social-btn">in</a>
+                        <a href="#" class="social-btn">gh</a>
+                        <a href="#" class="social-btn">dr</a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-title">Company</div>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-title">Services</div>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Web Dev</a></li>
+                        <li><a href="services.html">Mobile Apps</a></li>
+                        <li><a href="services.html">AI Solutions</a></li>
+                        <li><a href="services.html">UI/UX Design</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <div class="footer-title">Stay Updated</div>
+                    <p style="color:rgba(255,255,255,0.4);font-size:0.9rem;margin-bottom:1rem;">Get the latest tech
+                        insights in your inbox.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="your@email.com"
+                            style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#fff;border-radius:50px 0 0 50px;padding:0.75rem 1.25rem;">
+                        <button class="btn"
+                            style="background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border-radius:0 50px 50px 0;padding:0 1.5rem;">→</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2">
+                <span>© 2025 NexaTech. All rights reserved.</span>
+                <span>Made with ❤️ for the digital age</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function selectBudget(btn) {
+        document
+          .querySelectorAll(".budget-btn")
+          .forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+      }
+      function submitForm() {
+        document.getElementById("form-content").style.display = "none";
+        const msg = document.getElementById("success-msg");
+        msg.classList.add("show");
+        msg.style.display = "block";
+      }
+      function toggleFaq(el) {
+        const ans = el.nextElementSibling;
+        const arrow = el.querySelector(".faq-arrow");
+        ans.classList.toggle("open");
+        arrow.classList.toggle("open");
+      }
+      const obs = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              obs.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.1 },
+      );
+      document
+        .querySelectorAll(".animate-on-scroll")
+        .forEach((el) => obs.observe(el));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — NexaTech</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #ff3cac;
+        --secondary: #784ba0;
+        --accent: #2b86c5;
+        --yellow: #ffd93d;
+        --cyan: #00f5ff;
+        --dark: #0d0d1a;
+        --card-bg: #13132a;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--dark);
+        color: #fff;
+        font-family: "DM Sans", sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: "Syne", sans-serif;
+      }
+      .navbar {
+        background: rgba(13, 13, 26, 0.85) !important;
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 60, 172, 0.15);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 999;
+      }
+      .navbar-brand {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.6rem;
+        background: linear-gradient(135deg, var(--primary), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .nav-link {
+        color: rgba(255, 255, 255, 0.75) !important;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+      .nav-link:hover {
+        color: #fff !important;
+      }
+      .btn-nav {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border: none;
+        border-radius: 50px;
+        padding: 0.5rem 1.5rem;
+        font-weight: 600;
+        color: #fff !important;
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, var(--primary), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .section-tag {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--primary);
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+      .btn-primary-custom {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border: none;
+        border-radius: 50px;
+        padding: 0.85rem 2.5rem;
+        font-weight: 700;
+        color: #fff;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        box-shadow: 0 4px 30px rgba(255, 60, 172, 0.4);
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-primary-custom:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 40px rgba(255, 60, 172, 0.5);
+        color: #fff;
+      }
+
+      .page-hero {
+        padding: 7rem 0 4rem;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+      }
+      .hero-tag {
+        display: inline-block;
+        background: rgba(255, 60, 172, 0.12);
+        border: 1px solid rgba(255, 60, 172, 0.3);
+        border-radius: 50px;
+        padding: 0.4rem 1.2rem;
+        font-size: 0.8rem;
+        color: var(--primary);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+      }
+
+      /* FILTER TABS */
+      .filter-tabs {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 3rem;
+      }
+      .filter-btn {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50px;
+        padding: 0.5rem 1.4rem;
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.6);
+        cursor: pointer;
+        transition: all 0.3s;
+        font-family: "DM Sans", sans-serif;
+      }
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: rgba(255, 60, 172, 0.15);
+        border-color: rgba(255, 60, 172, 0.4);
+        color: var(--primary);
+      }
+
+      /* PROJECT CARDS */
+      .project-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 24px;
+        overflow: hidden;
+        transition:
+          transform 0.4s,
+          border-color 0.4s;
+        cursor: pointer;
+        height: 100%;
+      }
+      .project-card:hover {
+        transform: translateY(-10px);
+        border-color: rgba(255, 60, 172, 0.25);
+      }
+      .project-card:hover .project-overlay {
+        opacity: 1;
+      }
+      .project-thumb {
+        height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .project-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 60, 172, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s;
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+      }
+      .project-info {
+        padding: 1.5rem;
+      }
+      .project-tags {
+        display: flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+      }
+      .proj-tag {
+        font-size: 0.72rem;
+        padding: 0.25rem 0.7rem;
+        border-radius: 50px;
+        font-weight: 500;
+      }
+      .project-title {
+        font-family: "Syne", sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+      .project-desc {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.88rem;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+      }
+      .project-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .project-result {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--cyan);
+      }
+
+      /* FEATURED PROJECT */
+      .featured-project {
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 60, 172, 0.2);
+        border-radius: 28px;
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+      }
+      .featured-thumb {
+        height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+        position: relative;
+      }
+      .featured-badge {
+        position: absolute;
+        top: 1.5rem;
+        left: 1.5rem;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.4rem 1rem;
+        border-radius: 50px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .featured-info {
+        padding: 2.5rem;
+      }
+      .featured-title {
+        font-family: "Syne", sans-serif;
+        font-size: 1.8rem;
+        font-weight: 800;
+        margin-bottom: 0.75rem;
+      }
+      .featured-desc {
+        color: rgba(255, 255, 255, 0.55);
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+      }
+      .result-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(0, 245, 255, 0.1);
+        border: 1px solid rgba(0, 245, 255, 0.2);
+        border-radius: 50px;
+        padding: 0.4rem 1rem;
+        font-size: 0.82rem;
+        color: var(--cyan);
+        margin-right: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .animate-on-scroll.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      footer {
+        background: #080812;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 3rem 0 1.5rem;
+      }
+      .footer-logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.5rem;
+        background: linear-gradient(135deg, var(--primary), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .footer-links a:hover {
+        color: var(--primary);
+      }
+      .footer-links li {
+        margin-bottom: 0.5rem;
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding-top: 1.5rem;
+        margin-top: 2rem;
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">NexaTech</a>
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMenu"
+          style="color: #fff"
+        >
+          <span style="font-size: 1.5rem">☰</span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto gap-2 align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="services.html">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="portfolio.html">Portfolio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="blog.html">Blog</a>
+            </li>
+            <li class="nav-item ms-2">
+              <a class="nav-link btn-nav px-4" href="contact.html"
+                >Let's Talk</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="page-hero">
+      <div class="container position-relative">
+        <div class="hero-tag">✦ Our Work</div>
+        <h1
+          style="
+            font-family: &quot;Syne&quot;, sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.15;
+          "
+        >
+          Products We're <span class="gradient-text">Proud Of</span>
+        </h1>
+        <p
+          style="
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 1.5rem auto 0;
+            line-height: 1.8;
+          "
+        >
+          150+ projects across fintech, health-tech, e-commerce, and SaaS. Every
+          pixel has a purpose.
+        </p>
+      </div>
+    </section>
+
+    <!-- FILTER TABS -->
+    <div class="container">
+      <div class="filter-tabs">
+        <button class="filter-btn active" onclick="filterProjects(this, 'all')">
+          All Work
+        </button>
+        <button class="filter-btn" onclick="filterProjects(this, 'web')">
+          Web Apps
+        </button>
+        <button class="filter-btn" onclick="filterProjects(this, 'mobile')">
+          Mobile
+        </button>
+        <button class="filter-btn" onclick="filterProjects(this, 'ai')">
+          AI / ML
+        </button>
+        <button class="filter-btn" onclick="filterProjects(this, 'design')">
+          Design
+        </button>
+      </div>
+    </div>
+
+    <!-- FEATURED -->
+    <section class="pb-3">
+      <div class="container">
+        <div class="featured-project animate-on-scroll">
+          <div class="row g-0 align-items-center">
+            <div class="col-md-5">
+              <div
+                class="featured-thumb"
+                style="
+                  background: linear-gradient(
+                    135deg,
+                    rgba(255, 60, 172, 0.15),
+                    rgba(120, 75, 160, 0.15)
+                  );
+                "
+              >
+                <div class="featured-badge">⭐ Featured Case Study</div>
+                💳
+              </div>
+            </div>
+            <div class="col-md-7">
+              <div class="featured-info">
+                <div class="d-flex gap-2 mb-3 flex-wrap">
+                  <span
+                    style="
+                      background: rgba(255, 60, 172, 0.15);
+                      color: var(--primary);
+                      padding: 0.3rem 0.8rem;
+                      border-radius: 20px;
+                      font-size: 0.75rem;
+                    "
+                    >Fintech</span
+                  >
+                  <span
+                    style="
+                      background: rgba(0, 245, 255, 0.1);
+                      color: var(--cyan);
+                      padding: 0.3rem 0.8rem;
+                      border-radius: 20px;
+                      font-size: 0.75rem;
+                    "
+                    >Web App</span
+                  >
+                  <span
+                    style="
+                      background: rgba(255, 217, 61, 0.1);
+                      color: var(--yellow);
+                      padding: 0.3rem 0.8rem;
+                      border-radius: 20px;
+                      font-size: 0.75rem;
+                    "
+                    >AI-Powered</span
+                  >
+                </div>
+                <h2 class="featured-title">FlowPay — Smart B2B Payments</h2>
+                <p class="featured-desc">
+                  A real-time B2B payment platform processing ₹50Cr+ daily.
+                  Built with microservices, AI fraud detection, and a beautiful
+                  React dashboard used by 2,000+ businesses.
+                </p>
+                <div>
+                  <span class="result-pill">📈 3x faster payments</span>
+                  <span class="result-pill">🛡️ 99.97% fraud detection</span>
+                  <span class="result-pill">⚡ 2000+ businesses</span>
+                </div>
+                <a
+                  href="contact.html"
+                  class="btn btn-primary-custom mt-3"
+                  style="font-size: 0.9rem; padding: 0.7rem 1.8rem"
+                  >View Case Study →</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT GRID -->
+    <section class="py-4">
+      <div class="container">
+        <div class="row g-4" id="project-grid">
+          <div
+            class="col-md-6 col-lg-4 animate-on-scroll project-item"
+            data-cat="mobile"
+          >
+            <div class="project-card">
+              <div
+                class="project-thumb"
+                style="
+                  background: linear-gradient(
+                    135deg,
+                    rgba(0, 245, 255, 0.1),
+                    rgba(43, 134, 197, 0.1)
+                  );
+                "
+              >
+                🏥
+                <div class="project-overlay">View Project →</div>
+              </div>
+              <div class="project-info">
+                <div class="project-tags">
+                  <span
+                    class="proj-tag"
+                    style="
+                      background: rgba(0, 245, 255, 0.1);
+                      color: var(--cyan);
+                    "
+                    >Mobile</span
+                  >
+                  <span
+                    class="proj-tag"
+                    style="
+                      background: rgba(255, 60, 172, 0.1);
+                      color: var(--primary);
+                    "
+                    >Health-Tech</span
+                  >
+                </div>
+                <div class="project-title">MediTrack — Patient App</div>
+                <p class="project-desc">
+                  Flutter app for 50K+ patients to track medication, book
+                  appointments, and chat with doctors in real-time.
+                </p>
+                <div class="project-meta">
+                  <span class="project-result">↑ 4.8★ App Store Rating</span>
+                  <span
+                    style="font-size: 0.8rem; color: rgba(255, 255, 255, 0.3)"
+                    >2024</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-md-6 col-lg-4 animate-on-scroll project-item"
+            style="transition-delay: 0.1s"
+            data-cat="web"
+          >
+            <div class="project-card">
+              <div
+                class="project-thumb"
+                style="
+                  background: linear-gradient(
+                    135deg,
+                    rgba(255, 217, 61, 0.1),
+                    rgba(255, 154, 0, 0.1)
+                  );
+                "
+              >
+                🛒
+                <div class="project-overlay">View Project →</div>
+              </div>
+              <div class="project-info">
+                <div class="project-tags">
+                  <span
+                    class="proj-tag"
+                    style="
+                      background: rgba(255, 217, 61, 0.1);
+                      color: var(--yellow);
+                    "
+                    >E-commerce</span
+                  >
+                  <span
+                    class="proj-tag"
+                    style="
+                      background: rgba(0, 245, 255, 0.1);
+                      color: var(--cyan);
+                    "
+                    >Next.js</span
+                  >
+                </div>
+                <div class="project-title">Bazaar — D2C Platform</div>
+                <p class="project-desc">
+                  Full-stack e-commerce platform with AI recommendations. ₹2Cr+
+                  GMV in first month after launch.
+                </p>
+                <div class="project-meta">
+                  <span class="project-result">↑ 340% conversion boost</span>
+                  <span
+                    style="font-size: 0.8rem; color: rgba(255, 255, 255, 0.3)"
+                    >2024</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-md-6 col-lg-4 animate-on-scroll project-item"
+            style="transition-delay: 0.2s"
+            data-cat="ai"
+          >
+            <div class="project-card">
+              <div
+                class="project-thumb"
+                style="
+                  background: linear-gradient(
+                    135deg,
+                    rgba(120, 75, 160, 0.15),
+                    rgba(255, 60, 172, 0.1)
+                  );
+                "
+              >
+                🤖
+                <div class="project-overlay">View Project →</div>
+              </div>
+              <div class="project-info">
+                <div class="project-tags">
+                  <span
+                    class="proj-tag"
+                    style="background: rgba(120, 75, 160, 0.15); color: #a78bfa"
+                    >AI/ML</span
+                  >
+                  <span
+                    class="proj-tag"
+                    style="
+                      background: rgba(255, 60, 172, 0.1);
+                      color: var(--primary);
+                    "
+                    >SaaS</span
+                  >
+                </div>
+                <div class="project-title">IntelliHire — AI Recruitment</div>
+                <p class="project-desc">
+                  AI that screens 10,000 resumes per hour, ranks candidates, and
+                  auto-schedules interviews. Used by 50+ HR teams.
+                </p>
+                <div class="project-meta">
+                  <span class="project-result">↑ 80% time saved in hiring</span>
+                  <span
+                    style="font-size: 0.8rem; color: rgba(255, 255, 255, 0.3)"
+                    >2023</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-md-6 col-lg-4 animate-on-scroll project-item"
+            data-cat="design"
+          >
+            <div class="project-card">
+              <div
+                class="project-thumb"
+                style="
+                  background: linear-gradient(
+                    135deg,
+                    rgba(255, 60, 172, 0.1),
+                    rgba(255, 217, 61, 0.08)
+                  );
+                "
+              >
+                🎨
+                <div class="project-overlay">View Project →</div>
+              </div>
+              <div class="project-info">
+                <div class="project-tags">
+                  <span
+                    class="proj-tag"
+                    style="
+                      background: rgba(255, 60, 172, 0.1);
+                      color: var(--primary);
+                    "
+                    >Design System</span
+                  >
+                  <span
+                    class="proj-tag"
+                    style="
+                      background: rgba(255, 217, 61, 0.1);
+                      color: var(--yellow);
+                    "
+                    >Fintech</span
+                  >
+                </div>
+                <div class="project-title">Aureus Design System</div>
+                <p class="project-desc">
+                  Complete design language for a neo-bank. 400+ components,
+                  tokens, Figma library used by 15 product teams.
+                </p>
+                <div class="project-meta">
+                  <span class="project-result">↑ 60% faster dev cycles</span>
+                  <span
+                    style="font-size: 0.8rem; color: rgba(255, 255, 255, 0.3)"
+                    >2023</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-md-6 col-lg-4 animate-on-scroll project-item"
+            style="transition-delay: 0.1s"
+            data-cat="web"
+          >
+            <div class="project-card">
+              <div
+                class="project-thumb"
+                style="
+                  background: linear-gradient(
+                    135deg,
+                    rgba(43, 134, 197, 0.12),
+                    rgba(0, 245, 255, 0.08)
+                  );
+                "
+              >
+                📊
+                <div class="project-overlay">View Project →</div>
+              </div>
+              <div class="project-info">
+                <div class="project-tags">
+                  <span
+                    class="proj-tag"
+                    style="
+                      background: rgba(43, 134, 197, 0.15);
+                      color: var(--accent);
+                    "
+                    >Analytics</span
+                  >
+                  <span
+                    class="proj-tag"
+                    style="
+                      background: rgba(0, 245, 255, 0.1);
+                      color: var(--cyan);
+                    "
+                    >Dashboard</span
+                  >
+                </div>
+                <div class="project-title">DataPulse Analytics</div>
+                <p class="project-desc">
+                  Real-time business intelligence dashboard processing 100M+
+                  events/day with sub-second query response.
+                </p>
+                <div class="project-meta">
+                  <span class="project-result">↑ 200ms avg query time</span>
+                  <span
+                    style="font-size: 0.8rem; color: rgba(255, 255, 255, 0.3)"
+                    >2024</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-md-6 col-lg-4 animate-on-scroll project-item"
+            style="transition-delay: 0.2s"
+            data-cat="mobile"
+          >
+            <div class="project-card">
+              <div
+                class="project-thumb"
+                style="
+                  background: linear-gradient(
+                    135deg,
+                    rgba(0, 245, 160, 0.08),
+                    rgba(43, 134, 197, 0.1)
+                  );
+                "
+              >
+                🌱
+                <div class="project-overlay">View Project →</div>
+              </div>
+              <div class="project-info">
+                <div class="project-tags">
+                  <span
+                    class="proj-tag"
+                    style="background: rgba(0, 200, 100, 0.1); color: #4ade80"
+                    >EdTech</span
+                  >
+                  <span
+                    class="proj-tag"
+                    style="
+                      background: rgba(0, 245, 255, 0.1);
+                      color: var(--cyan);
+                    "
+                    >Flutter</span
+                  >
+                </div>
+                <div class="project-title">LearnFlow — Ed Platform</div>
+                <p class="project-desc">
+                  Gamified learning app with AI tutor, live classes, and
+                  adaptive tests. 1M+ downloads in 8 months post-launch.
+                </p>
+                <div class="project-meta">
+                  <span class="project-result">↑ 1M+ downloads</span>
+                  <span
+                    style="font-size: 0.8rem; color: rgba(255, 255, 255, 0.3)"
+                    >2023</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-5">
+      <div class="container py-2 text-center animate-on-scroll">
+        <h2
+          style="
+            font-family: &quot;Syne&quot;, sans-serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 800;
+          "
+        >
+          Ready to Be Our Next <span class="gradient-text">Success Story?</span>
+        </h2>
+        <p
+          style="
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+          "
+        >
+          Let's build something that makes your competitors nervous.
+        </p>
+        <a href="contact.html" class="btn btn-primary-custom"
+          >Start a Project 🚀</a
+        >
+      </div>
+    </section>
+
+     <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <div class="footer-logo">NexaTech</div>
+                    <p class="footer-desc">Building next-generation digital products for startups and enterprises
+                        worldwide.</p>
+                    <div class="mt-3">
+                        <a href="#" class="social-btn">𝕏</a>
+                        <a href="#" class="social-btn">in</a>
+                        <a href="#" class="social-btn">gh</a>
+                        <a href="#" class="social-btn">dr</a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-title">Company</div>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="footer-title">Services</div>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Web Dev</a></li>
+                        <li><a href="services.html">Mobile Apps</a></li>
+                        <li><a href="services.html">AI Solutions</a></li>
+                        <li><a href="services.html">UI/UX Design</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <div class="footer-title">Stay Updated</div>
+                    <p style="color:rgba(255,255,255,0.4);font-size:0.9rem;margin-bottom:1rem;">Get the latest tech
+                        insights in your inbox.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="your@email.com"
+                            style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#fff;border-radius:50px 0 0 50px;padding:0.75rem 1.25rem;">
+                        <button class="btn"
+                            style="background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border-radius:0 50px 50px 0;padding:0 1.5rem;">→</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2">
+                <span>© 2025 NexaTech. All rights reserved.</span>
+                <span>Made with ❤️ for the digital age</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function filterProjects(btn, cat) {
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".project-item").forEach((item) => {
+          const show = cat === "all" || item.dataset.cat === cat;
+          item.style.transition = "opacity 0.4s, transform 0.4s";
+          if (show) {
+            item.style.opacity = "1";
+            item.style.transform = "scale(1)";
+            item.style.display = "";
+          } else {
+            item.style.opacity = "0";
+            item.style.transform = "scale(0.95)";
+            setTimeout(() => {
+              if (item.dataset.cat !== cat && cat !== "all")
+                item.style.display = "none";
+            }, 400);
+          }
+        });
+      }
+      const obs = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              obs.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.1 },
+      );
+      document
+        .querySelectorAll(".animate-on-scroll")
+        .forEach((el) => obs.observe(el));
+    </script>
+  </body>
+</html>
